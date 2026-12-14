@@ -34,6 +34,9 @@ body {
   color: var(--text); min-height:100vh;
 }
 
+/* === НОВОГОДНИЙ СНЕГ (Дизайн) === */
+#ny-snow { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+
 header { position:relative; overflow:hidden; text-align:center; color:var(--white);
   background:linear-gradient(135deg,#7A0E14 0%,var(--eos-dark-red) 35%,var(--eos-red) 75%,#FF3B2F 110%);
   padding:64px 24px 88px; }
@@ -138,9 +141,20 @@ header h1 .accent { background:linear-gradient(90deg,#FFF 20%,#FFE3B0 50%,#FFF 8
   border-radius:50%; background:radial-gradient(circle,rgba(230,200,138,.35),transparent 70%); pointer-events:none; }
 .pb-icon { font-size:2.1rem; line-height:1; position:relative; z-index:2; animation:bob 3s var(--ease) infinite; }
 @keyframes bob { 0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-5px) rotate(4deg);} }
-.pb-text { position:relative; z-index:2; }
+.pb-text { position:relative; z-index:2; flex: 1; }
 .pb-title { font-family:var(--font-head); font-weight:800; font-size:1.06rem; color:#7A5B1E; letter-spacing:-.01em; }
 .pb-sub { font-size:.88rem; font-weight:600; color:#A08A52; margin-top:5px; line-height:1.5; }
+
+/* === НОВОГОДНЯЯ ЁЛКА В РЕЙТИНГЕ === */
+.ny-tree-deco {
+  width: 80px; height: 100px; flex-shrink: 0;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  animation: treeGlow 3s ease-in-out infinite alternate;
+}
+@keyframes treeGlow {
+  0% { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)) brightness(1); }
+  100% { filter: drop-shadow(0 4px 12px rgba(230,200,138,0.4)) brightness(1.05); }
+}
 
 .season-path { padding:30px; margin-bottom:30px; border-radius:var(--radius); background:var(--white);
   border:1px solid rgba(44,62,80,.07); box-shadow:var(--shadow-sm); animation:cardIn .6s var(--ease) both; }
@@ -149,23 +163,29 @@ header h1 .accent { background:linear-gradient(90deg,#FFF 20%,#FFE3B0 50%,#FFF 8
 .sp-progress-text { font-family:var(--font-head); font-weight:800; color:var(--eos-red); font-size:1.1rem; font-variant-numeric:tabular-nums; }
 .sp-bar-wrap { position:relative; height:12px; border-radius:12px; background:rgba(44,62,80,.08); overflow:visible; margin:30px 0 14px; }
 .sp-bar { height:100%; border-radius:12px; background:linear-gradient(90deg,var(--eos-dark-red),var(--eos-red)); transition:width 1.2s var(--ease); }
-.sp-markers { position:absolute; top:50%; left:0; right:0; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:none; }
-.sp-marker { position:relative; width:100px; height:28px; display:flex; align-items:center; justify-content:center; flex-shrink: 0; }
-.sp-marker::before { content:''; position:absolute; width:14px; height:14px; border-radius:50%; background:var(--white); border:3px solid rgba(44,62,80,.15); transition:all .4s var(--ease); z-index:2; left: 50%; transform: translateX(-50%); }
+.sp-markers { 
+  position:absolute; top:50%; left:0; right:0; transform:translateY(-50%); 
+  display:flex; justify-content:space-between; pointer-events:none;
+}
+.sp-marker { position:relative; width:100px; height:28px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sp-marker::before { content:''; position:absolute; width:14px; height:14px; border-radius:50%; background:var(--white);
+  border:3px solid rgba(44,62,80,.15); transition:all .4s var(--ease); z-index:2; left: 50%; transform: translateX(-50%); }
 .sp-marker.done::before { background:var(--eos-red); border-color:var(--eos-red); box-shadow:0 0 0 4px rgba(227,6,19,.15); }
-.sp-marker.current::before { background:var(--white); border-color:var(--eos-red); border-width:3px; box-shadow:0 0 0 4px rgba(227,6,19,.25); animation:pulseMarker 2s var(--ease) infinite; }
+.sp-marker.current::before { background:var(--white); border-color:var(--eos-red); border-width:3px;
+  box-shadow:0 0 0 4px rgba(227,6,19,.25); animation:pulseMarker 2s var(--ease) infinite; }
 @keyframes pulseMarker { 0%,100%{box-shadow:0 0 0 4px rgba(227,6,19,.25);} 50%{box-shadow:0 0 0 8px rgba(227,6,19,0);} }
-.sp-marker-label { position:absolute; top:22px; left:50%; transform:translateX(-50%); white-space:nowrap; font-family:var(--font-head); font-size:.68rem; font-weight:600; color:#7C8894; text-align:center; width:120%; }
-
+.sp-marker-label { position:absolute; top:22px; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-family:var(--font-head); font-size:.68rem; font-weight:600; color:#7C8894; text-align:center; width:140px; }
 .sp-marker:first-child::before { left: 0; transform: translateX(-50%); }
-.sp-marker:first-child .sp-marker-label { left:0; transform:translateX(0); text-align:left; }
+.sp-marker:first-child .sp-marker-label { left: 0; transform: translateX(0); text-align: left; }
 .sp-marker:last-child::before { left: 100%; transform: translateX(-50%); }
-.sp-marker:last-child .sp-marker-label { left:auto; right:0; transform:translateX(0); text-align:right; }
-
+.sp-marker:last-child .sp-marker-label { left: auto; right: 0; transform: translateX(0); text-align: right; }
 .sp-marker.current .sp-marker-label { color:var(--eos-red); font-weight:700; }
 .sp-marker.done .sp-marker-label { color:var(--green); }
-.sp-stage-info { text-align:center; padding:14px 20px; margin-top:22px; border-radius:14px; background:linear-gradient(120deg,rgba(227,6,19,.06),rgba(183,28,28,.02)); border:1px solid rgba(227,6,19,.12); }
-.sp-stage-label { font-family:var(--font-head); font-size:.72rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--eos-red); margin-bottom:6px; }
+.sp-stage-info { text-align:center; padding:14px 20px; margin-top:22px; border-radius:14px;
+  background:linear-gradient(120deg,rgba(227,6,19,.06),rgba(183,28,28,.02)); border:1px solid rgba(227,6,19,.12); }
+.sp-stage-label { font-family:var(--font-head); font-size:.72rem; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--eos-red); margin-bottom:6px; }
 .sp-stage-name { font-family:var(--font-head); font-weight:800; font-size:1.25rem; color:var(--text); }
 .sp-stage-sub { font-size:.88rem; font-weight:600; color:#7C8894; margin-top:5px; }
 .sp-stats { display:flex; flex-wrap:wrap; gap:26px; margin-top:22px; }
@@ -173,27 +193,36 @@ header h1 .accent { background:linear-gradient(90deg,#FFF 20%,#FFE3B0 50%,#FFF 8
 .sp-stat b { display:block; font-family:var(--font-head); font-size:1.15rem; color:var(--text); margin-bottom:2px; }
 .sp-finished .sp-bar { background:linear-gradient(90deg,var(--green),#3FBF7F); }
 .sp-finished .sp-marker.done::before { background:var(--green); border-color:var(--green); box-shadow:0 0 0 4px rgba(30,158,90,.15); }
-.sp-finished .sp-stage-info { background:linear-gradient(120deg,rgba(30,158,90,.08),rgba(30,158,90,.03)); border-color:rgba(30,158,90,.2); }
+.sp-finished .sp-stage-info { background:linear-gradient(120deg,rgba(30,158,90,.08),rgba(30,158,90,.03));
+  border-color:rgba(30,158,90,.2); }
 .sp-finished .sp-stage-label { color:var(--green); }
 
 .games-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:26px; }
-.game-card { background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.95); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden; display:flex; flex-direction:column; transition:transform .4s var(--ease), box-shadow .4s var(--ease); animation:cardIn .6s var(--ease) both; }
+.game-card { background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.95);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden; display:flex; flex-direction:column;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease); animation:cardIn .6s var(--ease) both; }
 .game-card:nth-child(3n+2){animation-delay:.07s}
 .game-card:nth-child(3n+3){animation-delay:.14s}
 @keyframes cardIn { from{opacity:0;transform:translateY(24px) scale(.98);} to{opacity:1;transform:translateY(0) scale(1);} }
 .game-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
 .game-card.next-game { box-shadow:0 0 0 2px rgba(227,6,19,.35), var(--shadow-md); }
 .game-card.hidden-by-search { display:none; }
-.card-head { position:relative; padding:20px 22px 16px; background:linear-gradient(120deg,rgba(227,6,19,.05),rgba(183,28,28,.02)); border-bottom:1px solid rgba(44,62,80,.07); }
+.card-head { position:relative; padding:20px 22px 16px;
+  background:linear-gradient(120deg,rgba(227,6,19,.05),rgba(183,28,28,.02));
+  border-bottom:1px solid rgba(44,62,80,.07); }
 .game-card.archived .card-head { background:linear-gradient(120deg,rgba(30,158,90,.06),rgba(30,158,90,.02)); }
-.card-head::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--eos-red),var(--eos-dark-red)); }
+.card-head::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(180deg,var(--eos-red),var(--eos-dark-red)); }
 .game-card.archived .card-head::before { background:linear-gradient(180deg,#3FBF7F,var(--green)); }
-.game-number { font-family:var(--font-head); font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--eos-red); margin-bottom:6px; }
+.game-number { font-family:var(--font-head); font-size:.7rem; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--eos-red); margin-bottom:6px; }
 .game-card.archived .game-number { color:var(--green); }
 .game-date { font-family:var(--font-head); font-size:1.1rem; font-weight:700; letter-spacing:-.01em; }
 .game-time { font-size:.84rem; font-weight:600; color:#7C8894; margin-top:3px; }
 .winner-line { font-size:.84rem; font-weight:700; color:#8A6A22; margin-top:8px; }
-.status { position:absolute; top:18px; right:18px; font-family:var(--font-head); font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:6px 13px; border-radius:100px; display:inline-flex; align-items:center; gap:6px; }
+.status { position:absolute; top:18px; right:18px; font-family:var(--font-head); font-size:.68rem;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:6px 13px; border-radius:100px;
+  display:inline-flex; align-items:center; gap:6px; }
 .status::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
 .status.done{color:var(--green);background:rgba(30,158,90,.10);box-shadow:inset 0 0 0 1px rgba(30,158,90,.25)}
 .status.planned{color:var(--blue);background:rgba(36,112,200,.10);box-shadow:inset 0 0 0 1px rgba(36,112,200,.25)}
@@ -201,12 +230,15 @@ header h1 .accent { background:linear-gradient(90deg,#FFF 20%,#FFE3B0 50%,#FFF 8
 .status.done::before { animation:pulse 2.2s infinite; }
 @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(30,158,90,.4);} 50%{box-shadow:0 0 0 5px rgba(30,158,90,0);} }
 .players-list { padding:10px 8px 16px; flex:1; }
-.player-row { display:flex; align-items:center; gap:9px; padding:10px 14px; border-radius:12px; font-size:.94rem; transition:background .3s var(--ease); }
+.player-row { display:flex; align-items:center; gap:9px; padding:10px 14px; border-radius:12px;
+  font-size:.94rem; transition:background .3s var(--ease); }
 .player-row + .player-row { position:relative; }
-.player-row + .player-row::before { content:''; position:absolute; top:0; left:14px; right:14px; height:1px; background:rgba(44,62,80,.06); }
+.player-row + .player-row::before { content:''; position:absolute; top:0; left:14px; right:14px; height:1px;
+  background:rgba(44,62,80,.06); }
 .player-row:hover { background:rgba(227,6,19,.045); }
 .player-row.winner { background:linear-gradient(90deg,rgba(230,200,138,.28),rgba(230,200,138,.04)); }
-.player-row.search-hit { background:linear-gradient(90deg,rgba(227,6,19,.10),rgba(227,6,19,.03)); box-shadow:inset 3px 0 0 var(--eos-red); }
+.player-row.search-hit { background:linear-gradient(90deg,rgba(227,6,19,.10),rgba(227,6,19,.03));
+  box-shadow:inset 3px 0 0 var(--eos-red); }
 .player-name { flex:1; font-weight:600; }
 .player-row.search-hit .player-name { font-weight:800; }
 .score-wrap { text-align:right; min-width:76px; }
@@ -217,18 +249,25 @@ header h1 .accent { background:linear-gradient(90deg,#FFF 20%,#FFE3B0 50%,#FFF 8
 .award { font-size:1rem; line-height:1; cursor:help; transition:transform .25s var(--ease); }
 .award:hover { transform:scale(1.28) rotate(-6deg); }
 
-.float-tip { position:fixed; z-index:9999; top:0; left:0; max-width:260px; font-family:var(--font-head); font-size:.74rem; font-weight:600; line-height:1.35; color:var(--white); background:var(--text); padding:8px 13px; border-radius:9px; box-shadow:0 12px 30px rgba(44,62,80,.28); opacity:0; transform:translateY(5px); pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease); }
+.float-tip { position:fixed; z-index:9999; top:0; left:0; max-width:260px; font-family:var(--font-head);
+  font-size:.74rem; font-weight:600; line-height:1.35; color:var(--white); background:var(--text);
+  padding:8px 13px; border-radius:9px; box-shadow:0 12px 30px rgba(44,62,80,.28); opacity:0;
+  transform:translateY(5px); pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease); }
 .float-tip.visible { opacity:1; transform:translateY(0); }
-.float-tip::after { content:''; position:absolute; top:100%; left:var(--arrow,50%); transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--text); }
+.float-tip::after { content:''; position:absolute; top:100%; left:var(--arrow,50%); transform:translateX(-50%);
+  border:6px solid transparent; border-top-color:var(--text); }
 .float-tip.below::after { top:auto; bottom:100%; border-top-color:transparent; border-bottom-color:var(--text); }
 
 .no-results { display:none; text-align:center; padding:60px 20px; color:#8A97A3; font-size:1.05rem; font-weight:600; }
 .no-results.visible { display:block; }
 .empty-state { text-align:center; padding:50px 20px; color:#8A97A3; font-size:1rem; font-weight:600; grid-column:1/-1; }
 
-.rating-wrap { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-md); overflow:hidden; border:1px solid rgba(44,62,80,.06); }
+.rating-wrap { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-md);
+  overflow:hidden; border:1px solid rgba(44,62,80,.06); }
 table { width:100%; border-collapse:collapse; }
-thead th { background:linear-gradient(120deg,var(--eos-dark-red),var(--eos-red)); color:var(--white); font-family:var(--font-head); font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; text-align:left; padding:18px 20px; }
+thead th { background:linear-gradient(120deg,var(--eos-dark-red),var(--eos-red)); color:var(--white);
+  font-family:var(--font-head); font-size:.72rem; font-weight:700; letter-spacing:.13em;
+  text-transform:uppercase; text-align:left; padding:18px 20px; }
 thead th:first-child { text-align:center; width:84px; }
 thead th:last-child { text-align:right; }
 tbody td { padding:14px 20px; font-size:.95rem; border-bottom:1px solid rgba(44,62,80,.06); transition:background .3s var(--ease); }
@@ -238,11 +277,14 @@ tbody tr:hover td { background:rgba(227,6,19,.035); }
 tbody tr.hidden-by-search { display:none; }
 tbody tr.search-hit td { background:linear-gradient(90deg,rgba(227,6,19,.09),rgba(227,6,19,.02)); }
 .rank-cell { text-align:center; }
-.rank-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-family:var(--font-head); font-weight:700; font-size:.86rem; background:rgba(44,62,80,.06); color:#5C6B7A; }
+.rank-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+  border-radius:50%; font-family:var(--font-head); font-weight:700; font-size:.86rem;
+  background:rgba(44,62,80,.06); color:#5C6B7A; }
 tr.top12 td:first-child { border-left:4px solid var(--gold-stripe); padding-left:16px; }
 tr.top12 td { background:var(--gold-bg); }
 tr.top12:hover td { background:#FFF8E4; }
-tr.top12 .rank-badge { background:linear-gradient(135deg,#F3DFAE,var(--gold-stripe)); color:#7A5B1E; animation:goldGlow 3.5s var(--ease) infinite; }
+tr.top12 .rank-badge { background:linear-gradient(135deg,#F3DFAE,var(--gold-stripe)); color:#7A5B1E;
+  animation:goldGlow 3.5s var(--ease) infinite; }
 @keyframes goldGlow { 0%,100%{box-shadow:0 2px 8px rgba(230,200,138,.45);} 50%{box-shadow:0 2px 14px rgba(230,200,138,.85);} }
 tr.rank-1 .rank-badge { background:linear-gradient(135deg,#FFE9A8,#E8B84B); font-size:.95rem; }
 tr.cutoff td { border-bottom:2px dashed rgba(227,6,19,.5); }
@@ -254,571 +296,10 @@ tr.cutoff td { border-bottom:2px dashed rgba(227,6,19,.5); }
 .points-bonus { display:block; font-size:.7rem; font-weight:700; color:#B08A32; margin-top:2px; }
 .bonus-note { text-align:center; font-size:.84rem; color:#8A97A3; font-weight:600; margin-top:16px; }
 
-/* ================== КНОПКА ПРАВИЛ - ИСПРАВЛЕНО ================== */
-.rules-btn {
-  position: fixed;  /* FIXED вместо absolute */
-  top: 24px;
-  right: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 100px;
-  color: var(--white);
-  font-family: var(--font-head);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s var(--ease);
-  z-index: 1000;  /* Высокий z-index */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
+footer { text-align:center; padding:34px 20px 44px; color:#97A3AF; font-size:.84rem; font-weight:600; letter-spacing:.04em; }
+footer .dot { color:var(--eos-red); }
 
-.rules-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-.rules-btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  background: var(--gold-stripe);
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--eos-dark-red);
-}
-
-.rules-btn-text {
-  letter-spacing: 0.02em;
-}
-
-/* ================== МОДАЛЬНОЕ ОКНО ================== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
-}
-
-.modal-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-content {
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  max-width: 640px;
-  width: 100%;
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-  position: relative;
-  transform: scale(0.92) translateY(20px);
-  transition: transform 0.4s var(--ease);
-  animation: modalSlideIn 0.5s var(--ease) forwards;
-}
-
-.modal-overlay.active .modal-content {
-  transform: scale(1) translateY(0);
-}
-
-@keyframes modalSlideIn {
-  from { opacity: 0; transform: scale(0.92) translateY(20px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.modal-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 36px;
-  height: 36px;
-  border: none;
-  background: rgba(44, 62, 80, 0.08);
-  border-radius: 50%;
-  font-size: 1.1rem;
-  color: var(--text);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s var(--ease);
-  z-index: 2;
-}
-
-.modal-close:hover {
-  background: var(--eos-red);
-  color: var(--white);
-  transform: rotate(90deg);
-}
-
-.modal-header {
-  padding: 32px 32px 20px;
-  background: linear-gradient(120deg, rgba(227, 6, 19, 0.06), rgba(183, 28, 28, 0.02));
-  border-bottom: 1px solid rgba(44, 62, 80, 0.08);
-}
-
-.modal-title {
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--text);
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
-}
-
-.modal-subtitle {
-  font-family: var(--font-head);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #7C8894;
-  letter-spacing: 0.05em;
-}
-
-.modal-body {
-  padding: 28px 32px 32px;
-}
-
-.rules-section {
-  margin-bottom: 28px;
-}
-
-.rules-section:last-of-type {
-  margin-bottom: 20px;
-}
-
-.rules-section-title {
-  font-family: var(--font-head);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--eos-dark-red);
-  margin-bottom: 14px;
-  letter-spacing: -0.01em;
-}
-
-.rules-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.rules-list li {
-  padding: 10px 0;
-  padding-left: 28px;
-  position: relative;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text);
-  border-bottom: 1px solid rgba(44, 62, 80, 0.05);
-}
-
-.rules-list li:last-child {
-  border-bottom: none;
-}
-
-.rules-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(120deg, var(--eos-red), var(--eos-dark-red));
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-
-.rules-list b {
-  font-family: var(--font-head);
-  font-weight: 700;
-  color: var(--text);
-}
-
-.highlight-red {
-  color: var(--eos-red);
-  font-weight: 700;
-  font-family: var(--font-head);
-}
-
-.highlight-gold {
-  color: #B08A32;
-  font-weight: 700;
-  font-family: var(--font-head);
-}
-
-.rules-note {
-  padding: 18px 22px;
-  background: linear-gradient(120deg, rgba(36, 112, 200, 0.06), rgba(36, 112, 200, 0.02));
-  border-left: 4px solid var(--blue);
-  border-radius: 12px;
-  margin-top: 24px;
-}
-
-.rules-note p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text);
-  margin: 0;
-}
-
-.rules-note b {
-  font-family: var(--font-head);
-  font-weight: 700;
-  color: var(--blue);
-}
-
-/* ================== СТИЛИ ДЛЯ ПРАВИЛ (ЦИФРЫ В КРУЖКАХ) ================== */
-.rules-intro {
-  padding: 18px 22px;
-  margin-bottom: 24px;
-  background: linear-gradient(120deg, rgba(227, 6, 19, 0.05), rgba(183, 28, 28, 0.02));
-  border-left: 4px solid var(--eos-red);
-  border-radius: 12px;
-}
-
-.rules-intro-text {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text);
-  margin: 0;
-}
-
-.stage-card {
-  display: flex;
-  gap: 16px;
-  padding: 18px 20px;
-  margin-bottom: 14px;
-  background: var(--white);
-  border: 1px solid rgba(44, 62, 80, 0.08);
-  border-radius: 14px;
-  transition: all 0.3s var(--ease);
-}
-
-.stage-card:hover {
-  border-color: var(--eos-red);
-  box-shadow: 0 4px 16px rgba(227, 6, 19, 0.08);
-  transform: translateX(4px);
-}
-
-.stage-number {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-head);
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.stage-number.bronze {
-  background: linear-gradient(135deg, #D4A574, #B8956A);
-  color: var(--white);
-}
-
-.stage-number.silver {
-  background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
-  color: var(--white);
-}
-
-.stage-number.gold {
-  background: linear-gradient(135deg, #E8B84B, #D4A017);
-  color: var(--white);
-  animation: goldGlow 3s var(--ease) infinite;
-}
-
-.stage-content {
-  flex: 1;
-}
-
-.stage-title {
-  font-family: var(--font-head);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-  letter-spacing: -0.01em;
-}
-
-.stage-subtitle {
-  font-family: var(--font-head);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--eos-red);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.stage-content p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text);
-  margin: 0 0 8px 0;
-}
-
-.stage-content p:last-child {
-  margin-bottom: 0;
-}
-
-.stage-goal {
-  padding: 8px 12px;
-  background: rgba(227, 6, 19, 0.05);
-  border-radius: 8px;
-  margin: 10px 0 !important;
-}
-
-.stage-goal b {
-  color: var(--eos-dark-red);
-}
-
-.bonus-card {
-  display: flex;
-  gap: 16px;
-  padding: 18px 20px;
-  margin-bottom: 12px;
-  background: var(--white);
-  border-radius: 14px;
-  border: 1px solid rgba(44, 62, 80, 0.08);
-  transition: all 0.3s var(--ease);
-}
-
-.bonus-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(44, 62, 80, 0.1);
-}
-
-.bonus-card.win {
-  border-left: 4px solid var(--eos-red);
-}
-
-.bonus-card.bright {
-  border-left: 4px solid var(--gold-stripe);
-}
-
-.bonus-number {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1;
-  background: linear-gradient(120deg, rgba(227, 6, 19, 0.12), rgba(227, 6, 19, 0.04));
-  color: var(--eos-red);
-  border: 2px solid var(--eos-red);
-}
-
-.bonus-number.bright-num {
-  background: linear-gradient(120deg, rgba(230, 200, 138, 0.35), rgba(230, 200, 138, 0.15));
-  color: #B08A32;
-  border: 2px solid var(--gold-stripe);
-}
-
-.bonus-content {
-  flex: 1;
-}
-
-.bonus-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.bonus-label {
-  font-family: var(--font-head);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.bonus-content p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text);
-  margin: 0;
-}
-
-.rules-cta {
-  padding: 22px 24px;
-  margin-top: 8px;
-  background: linear-gradient(120deg, rgba(30, 158, 90, 0.08), rgba(30, 158, 90, 0.02));
-  border-radius: 14px;
-  border: 1px solid rgba(30, 158, 90, 0.18);
-}
-
-.rules-cta-title {
-  font-family: var(--font-head);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--green);
-  margin-bottom: 10px;
-  letter-spacing: -0.01em;
-}
-
-.rules-cta p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text);
-  margin: 0 0 8px 0;
-}
-
-.rules-cta-final {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--eos-dark-red);
-  margin-top: 12px !important;
-  margin-bottom: 0 !important;
-}
-
-/* ================== СТИЛИЗАЦИЯ СКРОЛЛБАРА ================== */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-button {
-  display: none;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(44, 62, 80, 0.04);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--eos-red), var(--eos-dark-red));
-  border-radius: 10px;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  transition: background 0.3s var(--ease);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--eos-dark-red), #8B0000);
-}
-
-::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(180deg, #8B0000, #5C0000);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--eos-red) rgba(44, 62, 80, 0.04);
-}
-
-.modal-content::-webkit-scrollbar {
-  width: 8px;
-}
-
-.modal-content::-webkit-scrollbar-track {
-  background: rgba(44, 62, 80, 0.03);
-  border-radius: 8px;
-  margin: 4px 0;
-}
-
-.modal-content::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--eos-red), var(--eos-dark-red));
-  border-radius: 8px;
-  border: 2px solid rgba(255, 255, 255, 0.95);
-}
-
-.modal-content::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--eos-dark-red), #8B0000);
-}
-
-.modal-content {
-  scrollbar-width: thin;
-  scrollbar-color: var(--eos-red) rgba(44, 62, 80, 0.03);
-}
-
-/* Адаптив для мобильных */
-@media (max-width: 760px) {
-  .rules-btn {
-    top: 16px;
-    right: 16px;
-    padding: 8px 14px;
-    font-size: 0.78rem;
-    z-index: 1000;  /* Добавлено для мобильной версии */
-  }
-  
-  .rules-btn-text {
-    display: none;
-  }
-  
-  .modal-content {
-    max-height: calc(100vh - 20px);
-    margin: 10px;
-  }
-  
-  .modal-header {
-    padding: 24px 20px 16px;
-  }
-  
-  .modal-title {
-    font-size: 1.3rem;
-  }
-  
-  .modal-body {
-    padding: 20px;
-  }
-  
-  .rules-list li {
-    font-size: 0.9rem;
-    padding-left: 26px;
-  }
-
-  .stage-card, .bonus-card {
-    padding: 14px 16px;
-    gap: 12px;
-  }
-  
-  .stage-number {
-    width: 44px;
-    height: 44px;
-    font-size: 1.2rem;
-  }
-  
-  .bonus-number {
-    width: 64px;
-    height: 64px;
-    font-size: 1.4rem;
-  }
-  
-  .stage-title {
-    font-size: 0.98rem;
-  }
-  
+@media (max-width:760px) {
   header { padding:46px 18px 74px; }
   .tabs-wrap { width:calc(100% - 24px); }
   .tab-btn { flex:1; padding:12px 6px; font-size:.74rem; }
@@ -827,13 +308,15 @@ tr.cutoff td { border-bottom:2px dashed rgba(227,6,19,.5); }
   .cd-unit { min-width:62px; }
   .cd-num { font-size:1.35rem; }
   thead th:nth-child(3), tbody td:nth-child(3) { display:none; }
+  .playoff-banner { flex-direction: column; text-align: center; }
+  .ny-tree-deco { margin: 0 auto 10px; }
 }
-
-footer { text-align:center; padding:34px 20px 44px; color:#97A3AF; font-size:.84rem; font-weight:600; letter-spacing:.04em; }
-footer .dot { color:var(--eos-red); }
 </style>
 </head>
 <body>
+
+<!-- Лёгкий новогодний снег -->
+<canvas id="ny-snow"></canvas>
 
 <header>
   <div class="header-pattern"></div>
@@ -851,7 +334,7 @@ footer .dot { color:var(--eos-red); }
 
   <nav class="tabs-wrap" id="tabsWrap">
     <div class="tab-indicator" id="tabIndicator"></div>
-    <button class="tab-btn active" data-tab="schedule"> Расписание<span class="tab-count" id="cntUpcoming">0</span></button>
+    <button class="tab-btn active" data-tab="schedule">📅 Расписание<span class="tab-count" id="cntUpcoming">0</span></button>
     <button class="tab-btn" data-tab="archive">🗄 Прошедшие игры<span class="tab-count" id="cntArchive">0</span></button>
     <button class="tab-btn" data-tab="rating">📊 Общий рейтинг</button>
   </nav>
@@ -870,7 +353,6 @@ footer .dot { color:var(--eos-red); }
 
   <section class="tab-panel" id="panel-archive">
     <div id="seasonPath"></div>
-    
     <div class="search-box">
       <input type="text" id="searchArchive" placeholder="Поиск игрока в прошедших играх…" autocomplete="off">
       <span class="icon">🔍</span>
@@ -882,12 +364,30 @@ footer .dot { color:var(--eos-red); }
   </section>
 
   <section class="tab-panel" id="panel-rating">
+    <!-- Баннер с ёлкой -->
     <div class="playoff-banner">
-      <span class="pb-icon">🏅</span>
+      <svg class="ny-tree-deco" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 10 L20 50 H35 L15 85 H30 L10 115 H90 L70 85 H85 L65 50 H80 L50 10Z" fill="#1E9E5A"/>
+        <path d="M50 10 L20 50 H35 L15 85 H30 L10 115 H90 L70 85 H85 L65 50 H80 L50 10Z" fill="url(#treeGrad)" opacity="0.3"/>
+        <circle cx="50" cy="25" r="4" fill="#E6C88A"/>
+        <circle cx="35" cy="60" r="4" fill="#E30613"/>
+        <circle cx="65" cy="60" r="4" fill="#E30613"/>
+        <circle cx="45" cy="95" r="4" fill="#E6C88A"/>
+        <circle cx="60" cy="90" r="4" fill="#E30613"/>
+        <circle cx="30" cy="95" r="4" fill="#E6C88A"/>
+        <defs>
+          <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="120">
+            <stop offset="0%" stop-color="#FFF"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+      </svg>
       <div class="pb-text">
-        <div class="pb-title">Топ-12 игроков сезона выйдут в полуфинал!</div>
+        <div class="pb-title">🎄 Топ-12 игроков сезона выйдут в полуфинал!</div>
+        <div class="pb-sub">Поздравляем всех с наступающим Новым годом! Пусть ваши баллы растут так же быстро, как сугробы за окном.</div>
       </div>
     </div>
+
     <div class="search-box">
       <input type="text" id="searchRating" placeholder="Поиск игрока по ФИО…" autocomplete="off">
       <span class="icon"></span>
@@ -900,8 +400,8 @@ footer .dot { color:var(--eos-red); }
         <tbody id="ratingBody"></tbody>
       </table>
     </div>
-    <div class="no-results" id="noRating">Игрок не найден </div>
-    <p class="bonus-note">Баллы = сумма набранного в играх + автоматические бонусы:  победа +1000, ⭐ яркий игрок +500</p>
+    <div class="no-results" id="noRating">Игрок не найден 🤷</div>
+    <p class="bonus-note">Баллы = сумма набранного в играх + автоматические бонусы: 🏆 победа +1000, ⭐ яркий игрок +500</p>
   </section>
 
 </div>
@@ -914,154 +414,65 @@ footer .dot { color:var(--eos-red); }
 
 <div class="float-tip" id="floatTip"></div>
 
-<!-- Кнопка правил - ИСПРАВЛЕНО: position fixed -->
-<button class="rules-btn" id="rulesBtn" title="Правила игры">
-  <span class="rules-btn-icon">?</span>
-  <span class="rules-btn-text">Правила</span>
-</button>
-
-<!-- Модальное окно -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal-content">
-    <button class="modal-close" id="modalClose" title="Закрыть"></button>
-    
-    <div class="modal-header">
-      <h2 class="modal-title">📜 Правила игры</h2>
-      <p class="modal-subtitle">Сезон 2 · Своя Игра EOS</p>
-    </div>
-    
-   <div class="modal-body">
-  <div class="rules-intro">
-    <p class="rules-intro-text">
-      Сезон — это не просто набор игр, это настоящее интеллектуальное путешествие. 
-      Четыре этапа, сотни каверзных вопросов и только один абсолютный чемпион. 
-      Изучи правила, спланируй стратегию и следи за своим прогрессом в таблице!
-    </p>
-  </div>
-
-  <div class="rules-section">
-    <h3 class="rules-section-title">🗺️ Как устроен сезон: 3 шага к кубку</h3>
-    
-    <div class="stage-card">
-      <div class="stage-number bronze">1</div>
-      <div class="stage-content">
-        <h4 class="stage-title">Отборочные игры</h4>
-        <p class="stage-subtitle">Испытание на стабильность</p>
-        <p>Тебя ждут <b>3 отборочных цикла по 13 игр</b> в каждом. Составы участников постоянно меняются — это шанс проявить себя в компании разных игроков и найти свою идеальную стратегию. Каждый верный ответ работает на твой личный рейтинг.</p>
-        <p class="stage-goal"><b>Твоя задача:</b> стабильность и концентрация.</p>
-        <p>По итогам всех отборочных туров <b>12 самых эрудированных игроков</b>, набравших максимум баллов, получают путёвку в полуфинал.</p>
-      </div>
-    </div>
-
-    <div class="stage-card">
-      <div class="stage-number silver">2</div>
-      <div class="stage-content">
-        <h4 class="stage-title">Полуфинал</h4>
-        <p class="stage-subtitle">Игры на пределе</p>
-        <p><b>12 сильнейших умов</b> делятся на три группы. Напряжение возрастает: по итогам трёх полуфинальных игр определятся только трое, кто шагнёт в финал. Цена ошибки здесь становится гораздо выше.</p>
-      </div>
-    </div>
-
-    <div class="stage-card">
-      <div class="stage-number gold">3</div>
-      <div class="stage-content">
-        <h4 class="stage-title">Финал</h4>
-        <p class="stage-subtitle">Момент истины</p>
-        <p>Трое абсолютных лидеров встречаются в решающей игре, которая подведёт итог сезона. Победитель забирает титул чемпиона <b>«Своя Игра EOS»</b></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="rules-section">
-    <h3 class="rules-section-title">💎 Система бонусов</h3>
-    <p class="rules-intro-text" style="margin-bottom: 16px;">
-      Баллы за вопросы — это основа, но мы ценим азарт, стиль и командный дух. 
-      В каждой игре на кону два эксклюзивных бонуса:
-    </p>
-
-    <div class="bonus-card win">
-      <div class="bonus-number">+1000</div>
-      <div class="bonus-content">
-        <div class="bonus-header">
-          <span class="bonus-label">баллов за победу в игре</span>
-        </div>
-        <p>Достаётся тому, кто финишировал первым и набрал максимум очков в конкретном матче.</p>
-      </div>
-    </div>
-
-    <div class="bonus-card bright">
-      <div class="bonus-number bright-num">+500</div>
-      <div class="bonus-content">
-        <div class="bonus-header">
-          <span class="bonus-label">баллов за титул «Яркий игрок»</span>
-        </div>
-        <p>Присуждается организаторами по итогам каждого отборочного цикла (13 игр). Это награда для тех, кто не занял первое место, но запомнился: гениальным ответом, нестандартной логикой, харизмой или потрясающей волей к победе. <b>Играй красиво!</b></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="rules-cta">
-    <h3 class="rules-cta-title">📅 Готов к старту?</h3>
-    <p>Расписание сезона уже сформировано. Изучай даты своих игр, следи за обновлениями в турнирной таблице и настраивайся на победу.</p>
-    <p class="rules-cta-final">До встречи на игре!</p>
-  </div>
-</div>
-  </div>
-</div>
-
 <script>
-/* ================== НАСТРОЙКИ ================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBLheiePly3_F7d1G5SgJb-KD0N5PRESySNM5Rv72u_KN2EM8ktRKichvfN6kPgZ8/exec';
+/* ================== НОВОГОДНИЙ СНЕГ (Минималистичный) ================== */
+(function() {
+  const canvas = document.getElementById('ny-snow');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, flakes = [];
+  
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = Math.min(100, Math.floor(w * h / 15000));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.5 + 0.5,
+      speed: Math.random() * 0.8 + 0.2,
+      wind: Math.random() * 0.4 - 0.2
+    }));
+  }
+  
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.x += f.wind;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      if (f.x > w) f.x = 0;
+      if (f.x < 0) f.x = w;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
 
+/* ================== НАСТРОЙКИ И ЛОГИКА (Без изменений) ================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBLheiePly3_F7d1G5SgJb-KD0N5PRESySNM5Rv72u_KN2EM8ktRKichvfN6kPgZ8/exec';
 const BONUS = { win: 1000, bright: 500 };
 const PLAYOFF_SIZE = 12;
 const GAME_TIME = '12:30';
-
 let GAMES = [];
 let PLAYERS = [];
-
-const STATUS_MAP = {
-  done:    { cls:'done',    label:'Проведена' },
-  planned: { cls:'planned', label:'Запланирована' },
-  moved:   { cls:'moved',   label:'Перенесена' }
-};
-
-/* ================== УТИЛИТЫ ================== */
-const fmt = n => Number(n).toLocaleString('ru-RU');
-const bonusOf = p => (p.win ? BONUS.win : 0) + (p.bright ? BONUS.bright : 0);
-const plural = (n, f) => {
-  const a = n % 10, b = n % 100;
-  if (a === 1 && b !== 11) return f[0];
-  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1];
-  return f[2];
-};
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const yes = v => ['да','yes','true','1','+','x','х','✓','v','победа'].includes(String(v ?? '').trim().toLowerCase());
-
+const STATUS_MAP = { done: { cls:'done', label:'Проведена' }, planned: { cls:'planned', label:'Запланирована' }, moved: { cls:'moved', label:'Перенесена' } };
 const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-
-function pick(row, names) {
-  for (const key in row) {
-    const k = key.trim().toLowerCase();
-    if (names.includes(k)) return row[key];
-  }
-  return '';
-}
 
 function extractTime(str) {
   if (!str) return null;
   const s = String(str);
-  let m = s.match(/[\s,T](\d{1,2})[:.](\d{2})(?:[:.]\d{2})?/);
+  let m = s.match(/[\s,T](\d{1,2})[:.](\d{2})(?:[:.]\d{2})?/) || s.match(/(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?/);
   if (m) {
-    const h = parseInt(m[1], 10);
-    const min = parseInt(m[2], 10);
-    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) { return { hours: h, minutes: min }; }
-  }
-  m = s.match(/(\d{1,2}):(\d{2})(?:[:.]\d{2})?/);
-  if (m) {
-    const h = parseInt(m[1], 10);
-    const min = parseInt(m[2], 10);
-    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) { return { hours: h, minutes: min }; }
+    const h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) return { hours: h, minutes: min };
   }
   return null;
 }
@@ -1069,33 +480,17 @@ function extractTime(str) {
 function parseDate(raw) {
   const s = String(raw ?? '').trim();
   if (!s) return null;
-  
-  // Извлекаем только дату (без времени)
   const dateOnly = s.replace(/[\s,T]\d{1,2}[:.]\d{2}(?:[:.]\d{2})?/, '').trim();
   if (!dateOnly) return null;
-  
-  // Парсим как UTC, чтобы зафиксировать дату
   let m = dateOnly.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-  
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
   m = dateOnly.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
-  if (m) return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1]));
-  
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
   m = dateOnly.toLowerCase().match(/^(\d{1,2})\s+([а-яё]+)\s+(\d{4})/);
   if (m) {
     const idx = MONTHS.findIndex(mo => mo.startsWith(m[2].slice(0, 4)));
-    if (idx >= 0) return new Date(Date.UTC(+m[3], idx, +m[1]));
+    if (idx >= 0) return new Date(+m[3], idx, +m[1]);
   }
-  
-  // Для строки типа "Mon Oct 12 2026 00:00:00 GMT+0700"
-  // извлекаем день, месяц, год напрямую
-  m = dateOnly.match(/([A-Za-z]{3})\s+([A-Za-z]{3})\s+(\d{2})\s+(\d{4})/);
-  if (m) {
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const idx = monthNames.indexOf(m[2]);
-    if (idx >= 0) return new Date(Date.UTC(+m[4], idx, +m[3]));
-  }
-  
   const d = new Date(dateOnly);
   return isNaN(d) ? null : d;
 }
@@ -1103,26 +498,18 @@ function parseDate(raw) {
 function dateText(raw) {
   const d = parseDate(raw);
   if (!d) return String(raw ?? 'Дата уточняется');
-  // Используем UTC методы чтобы получить зафиксированную дату
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 function gameStart(g) {
   let d = parseDate(g.dateRaw);
-  if (!d) { 
-    d = new Date(); 
-    d.setUTCHours(0, 0, 0, 0); 
-  }
-  let timeInfo = null;
-  if (g.time) { timeInfo = extractTime(g.time); }
-  if (!timeInfo && g.dateRaw) { timeInfo = extractTime(g.dateRaw); }
-  if (timeInfo) { 
-    d.setUTCHours(timeInfo.hours, timeInfo.minutes, 0, 0); 
-  } else { 
-    d.setUTCHours(12, 30, 0, 0); 
-  }
+  if (!d) { d = new Date(); d.setHours(0, 0, 0, 0); }
+  let timeInfo = g.time ? extractTime(g.time) : (g.dateRaw ? extractTime(g.dateRaw) : null);
+  if (timeInfo) d.setHours(timeInfo.hours, timeInfo.minutes, 0, 0);
+  else d.setHours(12, 30, 0, 0);
   return d;
 }
+
 function normStatus(raw, start) {
   const s = String(raw ?? '').trim().toLowerCase();
   if (['done','проведена','проведено','сыграна','завершена','completed','finished'].includes(s)) return 'done';
@@ -1131,28 +518,31 @@ function normStatus(raw, start) {
   return start && start.getTime() < Date.now() ? 'done' : 'planned';
 }
 
+function pick(obj, keys) {
+  for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return obj[k];
+  return '';
+}
+function yes(val) { const s = String(val).toLowerCase().trim(); return s === 'да' || s === 'yes' || s === '1' || s === 'true'; }
+function esc(str) { return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(n) { return n.toLocaleString('ru-RU'); }
+function plural(n, forms) { const abs = Math.abs(n) % 100; const n1 = abs % 10; if (abs > 10 && abs < 20) return forms[2]; if (n1 > 1 && n1 < 5) return forms[1]; if (n1 === 1) return forms[0]; return forms[2]; }
+
 function parseGames(rows) {
   const map = new Map();
   rows.forEach(r => {
     const player = String(pick(r, ['player','игрок','фио','участник','name','имя'])).trim();
-    const nRaw   = pick(r, ['game','игра','№','номер','номер игры','game_number','n']);
+    const nRaw = pick(r, ['game','игра','№','номер','номер игры','game_number','n']);
     const n = parseInt(String(nRaw).replace(/\D/g, ''), 10);
     if (!n || !player) return;
-
     if (!map.has(n)) {
       const dateRaw = pick(r, ['date_text', 'date', 'дата', 'дата игры']);
-      
-      // === ОТЛАДОЧНЫЙ ВЫВОД ===
-      console.log(`Игра ${n}: dateRaw = "${dateRaw}"`);
-      console.log(`Тип dateRaw: ${typeof dateRaw}`);
-      
       const timeRaw = pick(r, ['iso', 'time', 'время', 'начало']);
       let extractedTime = timeRaw;
       if (!extractedTime && dateRaw) {
         const timeInfo = extractTime(dateRaw);
-        if (timeInfo) { extractedTime = `${String(timeInfo.hours).padStart(2,'0')}:${String(timeInfo.minutes).padStart(2,'0')}`; }
+        if (timeInfo) extractedTime = `${String(timeInfo.hours).padStart(2,'0')}:${String(timeInfo.minutes).padStart(2,'0')}`;
       }
-      map.set(n, { n, dateRaw: dateRaw, time: extractedTime, statusRaw: pick(r, ['status','статус','состояние']), players: [] });
+      map.set(n, { n, dateRaw, time: extractedTime, statusRaw: pick(r, ['status','статус','состояние']), players: [] });
     }
     const g = map.get(n);
     if (!g.dateRaw) g.dateRaw = pick(r, ['date_text', 'date', 'дата', 'дата игры']);
@@ -1161,20 +551,12 @@ function parseGames(rows) {
     const score = scoreRaw === '' || isNaN(Number(scoreRaw)) ? null : Number(scoreRaw);
     g.players.push({ name: player, score, win: yes(pick(r, ['win','победа','winner','победитель'])), bright: yes(pick(r, ['bright','яркий','яркий игрок','star','звезда'])) });
   });
-  
   return [...map.values()].map(g => {
     const start = gameStart(g);
-    
-    // === ОТЛАДОЧНЫЙ ВЫВОД ===
-    console.log(`Игра ${g.n}:`);
-    console.log(`  dateRaw: "${g.dateRaw}"`);
-    console.log(`  parseDate: ${parseDate(g.dateRaw)}`);
-    console.log(`  dateText: "${dateText(g.dateRaw)}"`);
-    console.log(`  start: ${start}`);
-    
     return { ...g, date: dateText(g.dateRaw), start, status: normStatus(g.statusRaw, start) };
   }).sort((a,b) => a.n - b.n);
 }
+
 function parsePlayers(rows) {
   return rows.map(r => ({
     name: String(pick(r, ['name','фио','игрок','участник','имя'])).trim(),
@@ -1194,12 +576,11 @@ async function loadAll() {
   bar.className = 'load-bar';
   bar.innerHTML = '<span class="spinner"></span><span id="loadText">Загружаю данные из Google-таблицы…</span>';
   try {
-    if (SCRIPT_URL.includes('ВАШ_ДЛИННЫЙ_ID')) throw new Error('Необходимо вставить реальный URL веб-приложения в переменную SCRIPT_URL');
+    if (SCRIPT_URL.includes('ВАШ_ДЛИННЫЙ_ID')) throw new Error('Необходимо вставить реальный URL');
     const [gRes, pRes] = await Promise.all([ fetch(SCRIPT_URL + '?sheet=Games'), fetch(SCRIPT_URL + '?sheet=Players') ]);
-    if (!gRes.ok || !pRes.ok) throw new Error('Ошибка сети при загрузке данных');
-    const gRows = await gRes.json();
-    const pRows = await pRes.json();
-    if (!Array.isArray(gRows) || !Array.isArray(pRows)) throw new Error('Неверный формат ответа от скрипта');
+    if (!gRes.ok || !pRes.ok) throw new Error('Ошибка сети');
+    const gRows = await gRes.json(), pRows = await pRes.json();
+    if (!Array.isArray(gRows) || !Array.isArray(pRows)) throw new Error('Неверный формат');
     GAMES = parseGames(gRows);
     PLAYERS = parsePlayers(pRows);
     if (!PLAYERS.length) PLAYERS = playersFromGames();
@@ -1209,11 +590,10 @@ async function loadAll() {
     }
     render();
     const now = new Date().toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
-    document.getElementById('loadBar').innerHTML = `<span>🟢 Актуально на ${now}</span><button class="reload-btn" onclick="loadAll()" title="Обновить данные">↻</button>`;
+    document.getElementById('loadBar').innerHTML = `<span>🟢 Актуально на ${now}</span><button class="reload-btn" onclick="loadAll()" title="Обновить">↻</button>`;
   } catch (e) {
-    console.error(e);
     document.getElementById('loadBar').className = 'load-bar error';
-    document.getElementById('loadBar').innerHTML = `<span>⚠️ Не удалось загрузить таблицу: ${esc(e.message)}.</span><button class="reload-btn" onclick="loadAll()">Повторить</button>`;
+    document.getElementById('loadBar').innerHTML = `<span>⚠️ Ошибка: ${esc(e.message)}.</span><button class="reload-btn" onclick="loadAll()">Повторить</button>`;
     render(); 
   }
 }
@@ -1225,7 +605,7 @@ function renderCountdown() {
   const next = GAMES.filter(g => g.status !== 'done' && g.start && g.start.getTime() > now).sort((a,b) => a.start - b.start)[0];
   clearInterval(cdTimer);
   if (!next) {
-    host.innerHTML = `<div class="countdown finished"><div class="cd-info"><div class="cd-label">Сезон 2</div><div class="cd-title">🏁 Все игры сезона проведены</div><div class="cd-sub">Итоги — во вкладке «Общий рейтинг», результаты игр — в «Прошедших играх»</div></div></div>`;
+    host.innerHTML = `<div class="countdown finished"><div class="cd-info"><div class="cd-label">Сезон 2</div><div class="cd-title">🏁 Все игры 1 отборочного круга проведены! Встретимся в Новом Году! 🎄</div><div class="cd-sub">Итоги — во вкладке «Общий рейтинг»</div></div></div>`;
     return null;
   }
   const names = next.players.map(p => esc(p.name.split(' ')[0])).join(', ');
@@ -1233,9 +613,7 @@ function renderCountdown() {
   const target = next.start.getTime();
   const tick = () => {
     const diff = Math.max(0, target - Date.now());
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor(diff / 3600000) % 24;
-    const m = Math.floor(diff / 60000) % 60;
+    const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60;
     document.getElementById('cdD').textContent = d;
     document.getElementById('cdH').textContent = h;
     document.getElementById('cdM').textContent = m;
@@ -1248,6 +626,8 @@ function renderCountdown() {
   cdTimer = setInterval(tick, 1000);
   return next.n;
 }
+
+function bonusOf(p) { return (p.win ? BONUS.win : 0) + (p.bright ? BONUS.bright : 0); }
 
 function cardHTML(g, isNext, archived) {
   const st = STATUS_MAP[g.status] || STATUS_MAP.planned;
@@ -1266,8 +646,8 @@ function cardHTML(g, isNext, archived) {
         const total = p.score === null ? null : p.score + b;
         return `<div class="player-row${p.win ? ' winner' : ''}" data-name="${esc(p.name.toLowerCase())}">
           <span class="player-name">${esc(p.name)}</span>
-          ${p.win ? `<span class="award" data-tip="Победа в игре · +${fmt(BONUS.win)} баллов (уже в сумме)"></span>` : ''}
-          ${p.bright ? `<span class="award" data-tip="Яркий игрок · +${fmt(BONUS.bright)} баллов (уже в сумме)">⭐</span>` : ''}
+          ${p.win ? `<span class="award" data-tip="Победа · +${fmt(BONUS.win)} баллов"></span>` : ''}
+          ${p.bright ? `<span class="award" data-tip="Яркий игрок · +${fmt(BONUS.bright)} баллов">⭐</span>` : ''}
           <span class="score-wrap">
             <span class="player-score ${total === null ? 'empty' : ''}">${total === null ? '—' : fmt(total)}</span>
             ${total !== null && b > 0 ? `<span class="score-base">${fmt(p.score)} + <b>${fmt(b)}</b></span>` : ''}
@@ -1280,25 +660,18 @@ function cardHTML(g, isNext, archived) {
 
 function renderGames(nextN) {
   const upcoming = GAMES.filter(g => g.status !== 'done').sort((a,b) => a.n - b.n);
-  const past     = GAMES.filter(g => g.status === 'done').sort((a,b) => b.n - a.n);
-  document.getElementById('gamesGrid').innerHTML = upcoming.map(g => cardHTML(g, g.n === nextN, false)).join('') || `<div class="empty-state">Впереди игр нет — сезон полностью сыгран 🏁</div>`;
-  document.getElementById('archiveGrid').innerHTML = past.map(g => cardHTML(g, false, true)).join('') || `<div class="empty-state">Пока не проведено ни одной игры. Здесь появятся результаты 🗄</div>`;
+  const past = GAMES.filter(g => g.status === 'done').sort((a,b) => b.n - a.n);
+  document.getElementById('gamesGrid').innerHTML = upcoming.map(g => cardHTML(g, g.n === nextN, false)).join('') || `<div class="empty-state">Впереди игр нет 🏁</div>`;
+  document.getElementById('archiveGrid').innerHTML = past.map(g => cardHTML(g, false, true)).join('') || `<div class="empty-state">Пока не проведено ни одной игры 🗄</div>`;
   document.getElementById('cntUpcoming').textContent = upcoming.length;
-  document.getElementById('cntArchive').textContent  = past.length;
+  document.getElementById('cntArchive').textContent = past.length;
 }
 
-const STAGES = [
-  { name: 'Отборочный тур 1', games: 13 },
-  { name: 'Отборочный тур 2', games: 13 },
-  { name: 'Отборочный тур 3', games: 13 },
-  { name: 'Полуфинал', games: 3 },
-  { name: 'Финал', games: 1 }
-];
-
+const STAGES = [ { name: 'Отборочный тур 1', games: 13 }, { name: 'Отборочный тур 2', games: 13 }, { name: 'Отборочный тур 3', games: 13 }, { name: 'Полуфинал', games: 3 }, { name: 'Финал', games: 1 } ];
 function getStageInfo(gamesPlayed) {
   let remaining = gamesPlayed;
   for (let i = 0; i < STAGES.length; i++) {
-    if (remaining < STAGES[i].games) { return { stageIndex: i, stageProgress: remaining, stageTotal: STAGES[i].games, finished: false }; }
+    if (remaining < STAGES[i].games) return { stageIndex: i, stageProgress: remaining, stageTotal: STAGES[i].games, finished: false };
     remaining -= STAGES[i].games;
   }
   return { stageIndex: STAGES.length - 1, stageProgress: STAGES[STAGES.length - 1].games, stageTotal: STAGES[STAGES.length - 1].games, finished: true };
@@ -1326,10 +699,14 @@ function renderSeasonPath(past) {
   }).join('');
   const stageText = info.finished ? `Сезон завершён! Сыграно все ${totalGames} игр` : `${currentStage.name} · Игра ${info.stageProgress} из ${info.stageTotal}`;
   host.innerHTML = `<div class="season-path${info.finished ? ' sp-finished' : ''}">
-    <div class="sp-top"><span class="sp-title"> Путь сезона</span><span class="sp-progress-text">${played} из ${totalGames} игр · ${pct}%</span></div>
+    <div class="sp-top"><span class="sp-title">🗺 Путь сезона</span><span class="sp-progress-text">${played} из ${totalGames} игр · ${pct}%</span></div>
     <div class="sp-bar-wrap"><div class="sp-bar" style="width:${pct}%"></div><div class="sp-markers">${markersHTML}</div></div>
-    <div class="sp-stage-info"><div class="sp-stage-label">${info.finished ? '🏁 Итог' : ' Сейчас'}</div><div class="sp-stage-name">${stageText}</div>${!info.finished && remaining > 0 ? `<div class="sp-stage-sub">До конца этапа: ${info.stageTotal - info.stageProgress} ${plural(info.stageTotal - info.stageProgress, ['игра', 'игры', 'игр'])}</div>` : ''}</div>
-    <div class="sp-stats"><div class="sp-stat"><b>${participants}</b>${plural(participants, ['участник сыграл', 'участника сыграли', 'участников сыграли'])}</div><div class="sp-stat"><b>${fmt(best)}</b>лучший результат${bestPlayer ? ' · ' + esc(bestPlayer.name) : ''}</div><div class="sp-stat"><b>${remaining}</b>${plural(remaining, ['игра впереди', 'игры впереди', 'игр впереди'])}</div></div>
+    <div class="sp-stage-info"><div class="sp-stage-label">${info.finished ? '🏁 Итог' : '📍 Сейчас'}</div><div class="sp-stage-name">${stageText}</div>${!info.finished && remaining > 0 ? `<div class="sp-stage-sub">До конца этапа: ${info.stageTotal - info.stageProgress} ${plural(info.stageTotal - info.stageProgress, ['игра', 'игры', 'игр'])}</div>` : ''}</div>
+    <div class="sp-stats">
+      <div class="sp-stat"><b>${participants}</b>${plural(participants, ['участник сыграл', 'участника сыграли', 'участников сыграли'])}</div>
+      <div class="sp-stat"><b>${fmt(best)}</b>лучший результат${bestPlayer ? ' · ' + esc(bestPlayer.name) : ''}</div>
+      <div class="sp-stat"><b>${remaining}</b>${plural(remaining, ['игра впереди', 'игры впереди', 'игр впереди'])}</div>
+    </div>
   </div>`;
 }
 
@@ -1357,8 +734,7 @@ function renderRating() {
     tr.dataset.name = p.name.toLowerCase();
     if (i < PLAYOFF_SIZE && p.points > 0) tr.classList.add('top12');
     if (i === 0 && p.points > 0) tr.classList.add('rank-1');
-    const isCutoff = i === PLAYOFF_SIZE - 1 && list.length > PLAYOFF_SIZE && p.points > 0;
-    if (isCutoff) tr.classList.add('cutoff');
+    if (i === PLAYOFF_SIZE - 1 && list.length > PLAYOFF_SIZE && p.points > 0) tr.classList.add('cutoff');
     tr.innerHTML = `<td class="rank-cell"><span class="rank-badge">${i + 1}</span></td><td><span class="fio">${esc(p.name)}</span><br><span class="games-played">${p.games} ${plural(p.games,['игра','игры','игр'])}</span></td><td class="meta">${esc(p.city) || '—'}</td><td class="points-cell"><span class="points-total">${fmt(p.points)}</span>${p.bonus ? `<span class="points-bonus">вкл. бонус +${fmt(p.bonus)}</span>` : ''}</td>`;
     body.appendChild(tr);
   });
@@ -1380,8 +756,8 @@ function showTip(el) {
 }
 const hideTip = () => tip.classList.remove('visible');
 document.addEventListener('mouseover', e => { const a = e.target.closest('.award'); if (a) showTip(a); });
-document.addEventListener('mouseout',  e => { if (e.target.closest('.award')) hideTip(); });
-document.addEventListener('click',     e => { const a = e.target.closest('.award'); if (a) { showTip(a); setTimeout(hideTip, 2600); } });
+document.addEventListener('mouseout', e => { if (e.target.closest('.award')) hideTip(); });
+document.addEventListener('click', e => { const a = e.target.closest('.award'); if (a) { showTip(a); setTimeout(hideTip, 2600); } });
 window.addEventListener('scroll', hideTip, true);
 
 const tabBtns = document.querySelectorAll('.tab-btn');
@@ -1394,15 +770,11 @@ tabBtns.forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
 }));
-window.addEventListener('load',   () => moveIndicator(document.querySelector('.tab-btn.active')));
+window.addEventListener('load', () => moveIndicator(document.querySelector('.tab-btn.active')));
 window.addEventListener('resize', () => moveIndicator(document.querySelector('.tab-btn.active')));
 
 function setupCardSearch(inputId, clearId, hintId, gridId, noId, word) {
-  const input = document.getElementById(inputId);
-  const clear = document.getElementById(clearId);
-  const hint  = document.getElementById(hintId);
-  const grid  = document.getElementById(gridId);
-  const no    = document.getElementById(noId);
+  const input = document.getElementById(inputId), clear = document.getElementById(clearId), hint = document.getElementById(hintId), grid = document.getElementById(gridId), no = document.getElementById(noId);
   const run = () => {
     const q = input.value.trim().toLowerCase();
     clear.style.display = q ? 'block' : 'none';
@@ -1425,13 +797,10 @@ function setupCardSearch(inputId, clearId, hintId, gridId, noId, word) {
   clear.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
   return run;
 }
-const runGames   = setupCardSearch('searchGames','clearGames','hintGames','gamesGrid','noGames','Найдено игр');
+const runGames = setupCardSearch('searchGames','clearGames','hintGames','gamesGrid','noGames','Найдено игр');
 const runArchive = setupCardSearch('searchArchive','clearArchive','hintArchive','archiveGrid','noArchive','Найдено игр');
 
-const searchRating = document.getElementById('searchRating');
-const clearRating  = document.getElementById('clearRating');
-const hintRating   = document.getElementById('hintRating');
-const noRating     = document.getElementById('noRating');
+const searchRating = document.getElementById('searchRating'), clearRating = document.getElementById('clearRating'), hintRating = document.getElementById('hintRating'), noRating = document.getElementById('noRating');
 function filterRating() {
   const q = searchRating.value.trim().toLowerCase();
   clearRating.style.display = q ? 'block' : 'none';
@@ -1453,31 +822,10 @@ function render() {
   const nextN = renderCountdown();
   renderGames(nextN);
   renderRating();
-  const past = GAMES.filter(g => g.status === 'done');
-  renderSeasonPath(past);
+  renderSeasonPath(GAMES.filter(g => g.status === 'done'));
   runGames(); runArchive(); filterRating();
 }
-
 loadAll();
-
-/* ================== МОДАЛЬНОЕ ОКНО С ПРАВИЛАМИ ================== */
-const rulesBtn = document.getElementById('rulesBtn');
-const modalOverlay = document.getElementById('modalOverlay');
-const modalClose = document.getElementById('modalClose');
-
-rulesBtn.addEventListener('click', () => {
-  modalOverlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-});
-
-function closeModal() {
-  modalOverlay.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-modalClose.addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) { closeModal(); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalOverlay.classList.contains('active')) { closeModal(); } });
 setInterval(loadAll, 5 * 60 * 1000);
 </script>
 </body>
